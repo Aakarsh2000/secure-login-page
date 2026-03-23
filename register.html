@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OWASP Juice Shop – User Registration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top nav bar -->
+  <nav class="navbar">
+    <button class="nav-hamburger" aria-label="Menu">&#9776;</button>
+    <div class="nav-brand">
+      <img src="https://raw.githubusercontent.com/juice-shop/juice-shop/master/frontend/src/assets/public/images/JuiceShop_Logo.png"
+           alt="Juice Shop Logo" class="nav-logo" onerror="this.style.display='none'" />
+      <span class="nav-title">OWASP Juice Shop</span>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon-btn">&#128269;</button>
+      <button class="nav-icon-btn">&#128100; Account</button>
+      <button class="nav-icon-btn">&#128722; Your Basket <span class="badge">0</span></button>
+      <button class="nav-icon-btn">&#127760; EN</button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <div class="card">
+      <h1 class="card-title">User Registration</h1>
+
+      <form id="registerForm" novalidate>
+
+        <!-- Email -->
+        <div class="form-group">
+          <div class="input-wrapper" id="emailWrap">
+            <input type="email" id="regEmail" placeholder="Email*" autocomplete="username" required />
+          </div>
+          <span class="error" id="regEmailError"></span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <div class="input-wrapper password-wrapper" id="passWrap">
+            <input type="password" id="regPassword" placeholder="Password*" autocomplete="new-password" maxlength="40" required />
+            <button type="button" id="togglePasswordReg" aria-label="Show password">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="hint">
+            <span class="hint-icon">&#9432;</span>
+            <span>Password must be 5–40 characters long.</span>
+          </div>
+          <!-- Strength bar -->
+          <div class="strength-bar-wrap"><div class="strength-bar" id="strengthBar"></div></div>
+          <div class="counter-row"><span id="passCounter">0/20</span></div>
+          <span class="error" id="regPasswordError"></span>
+        </div>
+
+        <!-- Show password advice toggle -->
+        <div class="toggle-row">
+          <label class="switch">
+            <input type="checkbox" id="adviceToggle" />
+            <span class="slider"></span>
+          </label>
+          <span class="toggle-label">Show password advice</span>
+        </div>
+
+        <!-- Password advice box (hidden by default) -->
+        <div class="advice-box hidden" id="adviceBox">
+          <ul id="adviceList">
+            <li id="adv-len"  class="bad">At least 5 characters</li>
+            <li id="adv-upper" class="bad">At least one uppercase letter</li>
+            <li id="adv-lower" class="bad">At least one lowercase letter</li>
+            <li id="adv-digit" class="bad">At least one digit</li>
+            <li id="adv-special" class="bad">At least one special character</li>
+          </ul>
+        </div>
+
+        <!-- Repeat Password -->
+        <div class="form-group">
+          <div class="input-wrapper password-wrapper" id="repeatWrap">
+            <input type="password" id="regRepeat" placeholder="Repeat Password*" autocomplete="new-password" maxlength="40" required />
+            <button type="button" id="togglePasswordRepeat" aria-label="Show repeat password">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="counter-row"><span id="repeatCounter">0/40</span></div>
+          <span class="error" id="regRepeatError"></span>
+        </div>
+
+        <!-- Security Question -->
+        <div class="form-group">
+          <div class="select-wrapper" id="secQWrap">
+            <select id="securityQuestion" required>
+              <option value="" disabled selected>Security Question *</option>
+              <option value="1">Your eldest siblings middle name?</option>
+              <option value="2">Mother's maiden name?</option>
+              <option value="3">Name of your first pet?</option>
+              <option value="4">Name of your first company?</option>
+              <option value="5">Favourite place as a child?</option>
+              <option value="6">What is your eldest child's middle name?</option>
+              <option value="7">Name of your childhood best friend?</option>
+            </select>
+            <span class="select-arrow">&#9660;</span>
+          </div>
+          <div class="hint" style="margin-top:.3rem">
+            <span class="hint-icon">&#9432;</span>
+            <span><em>This cannot be changed later!</em></span>
+          </div>
+          <span class="error" id="secQError"></span>
+        </div>
+
+        <!-- Answer -->
+        <div class="form-group">
+          <div class="input-wrapper" id="answerWrap">
+            <input type="text" id="securityAnswer" placeholder="Answer*" autocomplete="off" required />
+          </div>
+          <span class="error" id="answerError"></span>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-group" style="margin-top:1.25rem">
+          <button type="submit" id="registerBtn" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="margin-right:6px;vertical-align:middle">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+            </svg>
+            Register
+          </button>
+        </div>
+
+        <div id="regMessage" class="form-message hidden"></div>
+
+        <!-- Already a customer -->
+        <div class="register-row">
+          <a href="index.html" class="register-link">Already a customer?</a>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <script src="register.js"></script>
+</body>
+</html>

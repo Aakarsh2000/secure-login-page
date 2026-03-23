@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OWASP Juice Shop</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .hero {
+      text-align: center;
+      padding: 5rem 1rem;
+      color: #e0e0e0;
+    }
+    .hero h2 { font-size: 2rem; font-weight: 300; margin-bottom: 0.5rem; }
+    .hero p  { color: #9e9e9e; font-size: 0.95rem; }
+
+    /* Account dropdown */
+    .account-menu { position: relative; }
+    .account-dropdown {
+      display: none;
+      position: absolute; right: 0; top: calc(100% + 4px);
+      background: #424242;
+      border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.5);
+      min-width: 180px;
+      z-index: 100;
+      overflow: hidden;
+    }
+    .account-menu:focus-within .account-dropdown,
+    .account-menu.open .account-dropdown { display: block; }
+
+    .account-dropdown a {
+      display: block; padding: 0.65rem 1rem;
+      color: #e0e0e0; text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .account-dropdown a:hover { background: #616161; }
+    .account-dropdown .email-item {
+      padding: 0.65rem 1rem;
+      color: #82b1ff; font-size: 0.8rem;
+      border-bottom: 1px solid #616161;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <button class="nav-hamburger" aria-label="Menu">&#9776;</button>
+    <div class="nav-brand">
+      <img src="https://raw.githubusercontent.com/juice-shop/juice-shop/master/frontend/src/assets/public/images/JuiceShop_Logo.png"
+           alt="Juice Shop Logo" class="nav-logo" onerror="this.style.display='none'" />
+      <span class="nav-title">OWASP Juice Shop</span>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" aria-label="Search">&#128269;</button>
+
+      <!-- Account dropdown -->
+      <div class="account-menu" id="accountMenu">
+        <button class="nav-icon-btn" id="accountBtn" aria-label="Account" aria-haspopup="true">
+          &#128100; <span id="accountLabel">Account</span>
+        </button>
+        <div class="account-dropdown" id="accountDropdown" role="menu">
+          <div class="email-item" id="dropdownEmail"></div>
+          <a href="#" onclick="logout(); return false;">Logout</a>
+        </div>
+      </div>
+
+      <button class="nav-icon-btn" aria-label="Basket">&#128722; Your Basket <span class="badge">0</span></button>
+      <button class="nav-icon-btn" aria-label="Language">&#127760; EN</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h2>Welcome to OWASP Juice Shop</h2>
+    <p>Probably the most modern and sophisticated insecure web application</p>
+  </div>
+
+  <script>
+    // Redirect to login if not authenticated
+    const currentUser = sessionStorage.getItem('loggedInUser');
+    if (!currentUser) {
+      window.location.href = 'index.html';
+    } else {
+      document.getElementById('accountLabel').textContent = currentUser;
+      document.getElementById('dropdownEmail').textContent = currentUser;
+    }
+
+    // Toggle account dropdown
+    document.getElementById('accountBtn').addEventListener('click', () => {
+      document.getElementById('accountMenu').classList.toggle('open');
+    });
+
+    // Close dropdown on outside click
+    document.addEventListener('click', e => {
+      if (!document.getElementById('accountMenu').contains(e.target)) {
+        document.getElementById('accountMenu').classList.remove('open');
+      }
+    });
+
+    function logout() {
+      sessionStorage.removeItem('loggedInUser');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
